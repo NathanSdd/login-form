@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nathan Santos de Deus - 77304</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f0f2f5;
+    margin:0;
+}
+
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* Form container */
+
+.label-above{
+    max-width:480px;
+    margin:40px auto;
+    padding:32px;
+    background:#f9f9f9;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+/* Form groups */
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:20px;
+}
+
+.form-group label{
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.form-group input{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* Error messages */
+
+.error-text{
+    margin-top:6px;
+    font-size:0.85rem;
+    color:#dc3545;
+    display:none;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:12px;
+    font-weight:bold;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* Success message */
+
+#successMessage{
+    display:none;
+    max-width:480px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+    background:#d4edda;
+    border:1px solid #28a745;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<h1>Student Sign-in Form</h1>
+
+<form id="myBigForm" class="label-above">
+
+<div class="form-group">
+<label for="firstName">First Name</label>
+<input type="text" id="firstName">
+<span id="firstNameError" class="error-text">First name is required.</span>
+</div>
+
+<div class="form-group">
+<label for="lastName">Last Name</label>
+<input type="text" id="lastName">
+<span id="lastNameError" class="error-text">Last name is required.</span>
+</div>
+
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email">
+<span id="emailError" class="error-text">Please enter a valid email.</span>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<input type="password" id="password">
+<span id="passwordError" class="error-text">Password must be at least 8 characters.</span>
+</div>
+
+<div class="form-group">
+<label for="studentId">Student ID</label>
+<input type="number" id="studentId">
+<span id="studentIdError" class="error-text">ID must be between 10000-99999.</span>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<div id="successMessage">
+✅ Login successful! Welcome student.
+</div>
+
+
+<script>
+
+/* =========================
+   Helper validation functions
+========================= */
+
+function validateEmail(email){
+const pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+return pattern.test(email);
+}
+
+function validatePassword(password){
+return password.length>=8;
+}
+
+/* =========================
+   Form submission
+========================= */
+
+const form=document.getElementById("myBigForm");
+
+form.addEventListener("submit",e=>{
+
+e.preventDefault();
+
+let isValid=true;
+
+const firstName=document.getElementById("firstName").value.trim();
+const lastName=document.getElementById("lastName").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value.trim();
+const studentId=document.getElementById("studentId").value.trim();
+
+/* First name */
+
+if(firstName===""){
+document.getElementById("firstNameError").style.display="block";
+isValid=false;
+}else{
+document.getElementById("firstNameError").style.display="none";
+}
+
+/* Last name */
+
+if(lastName===""){
+document.getElementById("lastNameError").style.display="block";
+isValid=false;
+}else{
+document.getElementById("lastNameError").style.display="none";
+}
+
+/* Email */
+
+if(!validateEmail(email)){
+document.getElementById("emailError").style.display="block";
+isValid=false;
+}else{
+document.getElementById("emailError").style.display="none";
+}
+
+/* Password */
+
+if(!validatePassword(password)){
+document.getElementById("passwordError").style.display="block";
+isValid=false;
+}else{
+document.getElementById("passwordError").style.display="none";
+}
+
+/* Student ID */
+
+if(studentId<10000 || studentId>99999){
+document.getElementById("studentIdError").style.display="block";
+isValid=false;
+}else{
+document.getElementById("studentIdError").style.display="none";
+}
+
+
+/* =========================
+   Successful submission
+========================= */
+
+if(isValid){
+
+form.reset();
+
+/* hide errors */
+
+document.querySelectorAll(".error-text").forEach(err=>{
+err.style.display="none";
+});
+
+/* hide form */
+
+form.style.display="none";
+
+/* show success message */
+
+document.getElementById("successMessage").style.display="block";
+
+}
+
+});
+
+
+/* =========================
+   Live validation features
+========================= */
+
+/* email blur */
+
+document.getElementById("email").addEventListener("blur",()=>{
+
+const email=document.getElementById("email").value.trim();
+
+if(!validateEmail(email)){
+document.getElementById("emailError").style.display="block";
+}else{
+document.getElementById("emailError").style.display="none";
+}
+
+});
+
+
+/* student id input */
+
+document.getElementById("studentId").addEventListener("input",()=>{
+
+const id=document.getElementById("studentId").value;
+
+if(id<10000 || id>99999){
+document.getElementById("studentIdError").style.display="block";
+}else{
+document.getElementById("studentIdError").style.display="none";
+}
+
+});
+
+</script>
+
+</body>
+</html>
